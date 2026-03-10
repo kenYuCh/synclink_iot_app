@@ -1,0 +1,9 @@
+enum: RelayMode
+values:
+  - normal
+  - schedule
+  - timer
+  - trigger
+
+
+

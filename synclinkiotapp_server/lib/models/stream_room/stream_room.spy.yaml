@@ -1,0 +1,12 @@
+# 串流房間：需密鑰加入，開設者可踢人
+class: StreamRoom
+table: stream_room
+fields:
+  name: String?                  # 房間名稱
+  secretKey: String              # 加入密鑰
+  creator: module:serverpod_auth_core:AuthUser?, relation(onDelete=Cascade)
+  createdAt: DateTime, default=now
+
+indexes:
+  stream_room_secret_key_idx:
+    fields: secretKey

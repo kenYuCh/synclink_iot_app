@@ -1,0 +1,9 @@
+enum: ThresholdOperator
+values:
+  - greaterThan        # >
+  - greaterThanOrEqual # >=
+  - lessThan           # <
+  - lessThanOrEqual    # <=
+  - equal              # ==
+  - between            # 介於
+  - outside            # 不在範圍內 (可選)

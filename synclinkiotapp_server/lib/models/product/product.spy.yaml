@@ -1,0 +1,19 @@
+class: Product
+table: product
+fields:
+  model: String            # 如 TH-001
+  name: String            # 如 超值牌溫濕度計
+  description: String?    # 如 超值牌溫濕度計的描述
+  iconUrl: String?
+  defaultFeatures: List<DeviceFeatureName>? # 預設的設備功能
+  isUsed: bool, default=true
+  createdAt: DateTime, default=now
+  updatedAt: DateTime, default=now
+
+indexes:
+  product_id_unique_idx:
+    fields: model, name
+    unique: true
+
+
+

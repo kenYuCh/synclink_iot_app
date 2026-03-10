@@ -1,0 +1,6 @@
+class: UserStreamEvent
+fields:
+  type: String
+  sn: String?
+  payloadJson: String?
+  ts: String?

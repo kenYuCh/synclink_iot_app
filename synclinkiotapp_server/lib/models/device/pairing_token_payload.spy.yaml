@@ -1,0 +1,6 @@
+# 配對令牌暫存結構，存於 Redis，非資料庫表
+class: PairingTokenPayload
+fields:
+  authUserId: String
+  sn: String
+  modelName: String

@@ -1,0 +1,26 @@
+# DeviceShare (單機分享 - 精確權限) 臨時授權給其他使用者
+# 人員 A 在「第一溫室」有 10 台設備，他只想把其中「1 號風扇」分享給維修員 B 一天。
+# 建立 B 人員對分享設備的操作限制
+class: DeviceShare
+table: device_share
+fields:
+  # 誰分享出去的 (人員 A)
+  ownerId: module:serverpod_auth_core:AuthUser?, relation(onDelete=Cascade)
+  # 分享給誰 (人員 B)
+  receiverId: module:serverpod_auth_core:AuthUser?, relation(onDelete=Cascade)
+  # 分享哪台設備
+  deviceId: int, relation(parent=device, onDelete=cascade)
+  # 權限等級 (例如: 'view' 只能看, 'control' 可以控制, 'admin' 可以刪除)
+  accessLevel: String, default='editor'
+  # expiresAt: DateTime?, default=DateTime.now().add(Duration(days: 1)) # 分享期限
+  createdAt: DateTime, default=now
+  updatedAt: DateTime, default=now
+
+# indexes:
+#   # 💡 確保同一台設備不會重複分享給同一個人
+#   device_share_unique_idx:
+#     fields: deviceId, receiverId
+#     unique: true
+
+
+

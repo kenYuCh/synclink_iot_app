@@ -1,0 +1,15 @@
+# 檔案管理：上傳、刪除
+class: StoredFile
+table: stored_file
+fields:
+  filename: String
+  contentType: String
+  storagePath: String              # storage 路徑，如 room/1/abc.jpg
+  sizeBytes: int
+  uploadedBy: module:serverpod_auth_core:AuthUser?, relation(onDelete=setNull)
+  roomId: int?                     # 所屬房間，null 表示通用檔案
+  createdAt: DateTime, default=now
+
+indexes:
+  stored_file_room_idx:
+    fields: roomId

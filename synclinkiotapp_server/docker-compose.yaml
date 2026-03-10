@@ -1,0 +1,120 @@
+services:
+  # Development services
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: prod-postgres
+    restart: unless-stopped
+    ports:
+      - "8090:5432"
+    environment:
+      POSTGRES_USER: ${SRVPOD_POSTGRES_USER}
+      POSTGRES_DB: ${SRVPOD_POSTGRES_DB}
+      POSTGRES_PASSWORD: ${SRVPOD_POSTGRES_PASSWORD}
+    volumes:
+      - synclinkiotapp_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${SRVPOD_POSTGRES_USER} -d ${SRVPOD_POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:6.2.6
+    container_name: prod-redis
+    restart: unless-stopped
+    ports:
+      - "8091:6379"
+    command: redis-server --requirepass "DZqd4iZpQnRRCUyjz8TuRz3nJCxnxnXW"
+    environment:
+      - REDIS_REPLICATION_MODE=master
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "${SRVPOD_REDIS_PASSWORD:-default_secret_password}", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+  # Test services
+  postgres_test:
+    image: pgvector/pgvector:pg16
+    container_name: dev-postgres_test
+    restart: unless-stopped
+    ports:
+      - "9090:5432"
+    environment:
+      POSTGRES_USER: ${SRVPOD_POSTGRES_USER_TEST}
+      POSTGRES_DB: ${SRVPOD_POSTGRES_DB_TEST}
+      POSTGRES_PASSWORD: ${SRVPOD_POSTGRES_PASSWORD_TEST}
+    volumes:
+      - synclinkiotapp_test_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${SRVPOD_POSTGRES_USER_TEST} -d ${SRVPOD_POSTGRES_DB_TEST}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+  redis_test:
+    image: redis:6.2.6
+    container_name: dev-redis_test
+    restart: unless-stopped
+    ports:
+      - "9091:6379"
+    command: redis-server --requirepass ${SRVPOD_REDIS_PASSWORD_TEST}
+    environment:
+      - REDIS_REPLICATION_MODE=master
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "${SRVPOD_REDIS_PASSWORD_TEST:-default_secret_password}", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  timescaledb:
+    image: timescale/timescaledb:latest-pg16
+    container_name: prod-timescaledb
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${SRVPOD_TSDB_USER}
+      POSTGRES_PASSWORD: ${SRVPOD_TSDB_PASSWORD}
+      POSTGRES_DB: ${SRVPOD_TSDB_DB}
+    volumes:
+      - synclinkiotapp_timescaledb_data:/var/lib/postgresql/data
+    ports:
+      - "${TSDB_PORT:-5433}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${SRVPOD_TSDB_USER} -d ${SRVPOD_TSDB_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  mqtt:
+    image: eclipse-mosquitto:2.0
+    container_name: prod-mqtt
+    restart: unless-stopped
+    environment:
+      MQTT_GM_USER: ${MQTT_GM_USER:-gm}
+      MQTT_GM_PASSWORD: ${MQTT_GM_PASSWORD:-GM_Mqtt_Pass123}
+    volumes:
+      # 勿用 :ro，否則容器 entrypoint 無法 chown，且無法 chmod passwd
+      - ./deploy/mqtt/mosquitto.conf:/mosquitto/config/mosquitto.conf
+      - ./deploy/mqtt/certs:/mosquitto/config/certs
+      - ./deploy/mqtt/passwd:/mosquitto/config/passwd
+      - ./deploy/mqtt/start.sh:/mosquitto/config/start.sh
+    command: ["sh", "-c", "chmod 0700 /mosquitto/config/passwd 2>/dev/null; chmod +x /mosquitto/config/start.sh 2>/dev/null || true; exec /mosquitto/config/start.sh"]
+    ports:
+      - "${MQTT_BROKER_PORT_MTLS:-8883}:8883"
+      - "${MQTT_BROKER_PORT:-8884}:8884"
+      - "${MQTT_WSS_PORT_MTLS:-8083}:8083"
+      - "${MQTT_WSS_PORT:-8084}:8084"
+    healthcheck:
+      test: ["CMD-SHELL", "mosquitto_sub -h 127.0.0.1 -p 1883 -t '$$SYS/broker/version' -C 1 -W 2 -u \"$$MQTT_GM_USER\" -P \"$$MQTT_GM_PASSWORD\" || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+volumes:
+  synclinkiotapp_data:
+  synclinkiotapp_test_data:
+  synclinkiotapp_timescaledb_data:
+  synclinkiotapp_mqtt_data:
+
+
+
+
+

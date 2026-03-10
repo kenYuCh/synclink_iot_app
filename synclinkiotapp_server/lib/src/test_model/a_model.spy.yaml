@@ -1,0 +1,14 @@
+# 如果你選擇 onDelete: setNull，你的 bModelId 必須允許為空，否則資料庫執行時會失敗：
+class: AModel
+table: a_model
+fields:
+  name: String
+  bModelId: int
+  bModel: BModel?, relation(field=bModelId, onDelete=cascade)
+  createdAt: DateTime, default=now
+  updatedAt: DateTime, default=now
+
+indexes:
+  a_model_name_unique_idx:
+    fields: name
+    unique: true

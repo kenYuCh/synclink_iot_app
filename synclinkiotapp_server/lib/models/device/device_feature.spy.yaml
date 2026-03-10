@@ -1,0 +1,16 @@
+class: DeviceFeatureName
+table: device_feature_name
+fields:
+  name: String      # 程式對接 key (如 temp)
+  unit: String      # 單位 (如 °C)
+  type: String      # float, int, bool
+  label: String?    # App 顯示名稱 (如 溫度)
+  featureType: DeviceFeatureType     # sensor | actuator
+  min: double?, default=0
+  max: double?, default=1000
+  createdAt: DateTime, default=now
+  updatedAt: DateTime, default=now
+indexes:
+  device_feature_name_unique_idx:
+    fields: name
+    unique: true

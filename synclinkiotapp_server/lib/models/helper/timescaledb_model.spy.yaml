@@ -1,0 +1,14 @@
+class: DataFeature
+table: data_feature
+fields:
+  id: int?
+  time: DateTime, default=now
+  deviceId: String?, default=""
+  featureValue: List<FeatureValue?>
+
+indexes:
+  data_point_time_idx:
+    fields: time
+    unique: true
+
+

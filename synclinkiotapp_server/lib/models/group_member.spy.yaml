@@ -1,0 +1,25 @@
+# lib/src/models/group_member.yaml
+# 案場權限 (Site-wide)
+# 員工、家人。加入一次，即可操作整個溫室（或家）的所有設備。
+
+class: GroupMember
+table: group_member
+fields:
+  group: Group?, relation(onDelete=Cascade)
+  authUser: module:serverpod_auth_core:AuthUser?, relation(onDelete=Cascade)
+  role: String, default='member' # 角色：'admin' (可加人/刪設備), 'member' (僅控制)
+  createdAt: DateTime, default=now
+  updatedAt: DateTime, default=now
+  codeStatus: int?, persist=false, default=999
+  codeDesc: String?, persist=false, default=""
+
+indexes:
+  # 💡 確保同一個人不會重複加入同一個群組
+  group_member_unique_idx:
+    fields: groupId, authUserId
+    unique: true
+
+
+
+
+

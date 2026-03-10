@@ -1,0 +1,125 @@
+emailIdp:
+  - login:
+  - startRegistration:
+  - verifyRegistrationCode:
+  - finishRegistration:
+  - startPasswordReset:
+  - verifyPasswordResetCode:
+  - finishPasswordReset:
+googleIdp:
+  - login:
+jwtRefresh:
+  - refreshAccessToken:
+deviceControl:
+  - getDeviceControl:
+  - sendDeviceOp:
+  - checkScopes:
+  - getAuthUserId:
+device:
+  - create:
+  - update:
+  - delete:
+  - getMyDevices:
+  - watchTelemetry:
+  - getMyServicePointsWithTelemetry:
+  - getMyServicePointsWithTelemetryByID:
+  - getByProduct:
+  - checkScopes:
+  - getAuthUserId:
+deviceFeatureName:
+  - create:
+  - update:
+  - delete:
+  - getAll:
+  - getById:
+  - getByName:
+  - getByFeatureType:
+deviceProvision:
+  - requestPairingToken:
+  - activateDevice:
+  - provision:
+  - getDeviceCredentials:
+  - checkScopes:
+  - getAuthUserId:
+file:
+  - createUpload:
+  - getUploadDescriptionForFile:
+  - verifyUpload:
+  - deleteFile:
+  - getFileUrl:
+  - checkScopes:
+  - getAuthUserId:
+geminiAi:
+  - generateGeminiText:
+  - getGeminiTileText:
+  - checkScopes:
+  - getAuthUserId:
+group:
+  - createGroup:
+  - createArea:
+  - updateArea:
+  - deleteArea:
+  - deleteGroup:
+  - updateGroup:
+  - getGroupsV2:
+groupMember:
+  - getMembersByGroup:
+  - updateMemberRole:
+  - removeMember:
+  - checkScopes:
+  - getAuthUserId:
+invitation:
+  - createInvitation:
+  - redeemInvitation:
+  - checkScopes:
+  - getAuthUserId:
+sMTP:
+data:
+  - getDataRange:
+  - getDataHours:
+adminProduct:
+  - createProduct:
+  - addFeatureToProduct:
+  - removeFeatureFromProduct:
+  - getProductById:
+  - getProductByName:
+  - getAllProducts:
+  - getProductsByIsUsed:
+  - updateProduct:
+  - deleteProduct:
+  - checkScopes:
+  - getAuthUserId:
+rule:
+  - getRules:
+  - getMyRules:
+  - createRule:
+  - updateRule:
+  - deleteRule:
+  - toggleRule:
+  - checkScopes:
+  - getAuthUserId:
+subscription:
+  - getBillingSummary:
+streamRoom:
+  - create:
+  - join:
+  - leave:
+  - kickMember:
+  - sendMessage:
+  - watchRoomMessages:
+  - watchMyStream:
+  - getRoomHistory:
+  - checkScopes:
+  - getAuthUserId:
+test:
+  - getTest:
+  - setTest:
+userProfileEdit:
+  - findById:
+  - update:
+  - delete:
+  - removeUserImage:
+  - setUserImage:
+  - changeUserName:
+  - changeFullName:
+  - get:

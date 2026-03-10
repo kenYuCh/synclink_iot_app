@@ -1,0 +1,1 @@
+export 'package:synclinkiotapp_flutter/common/utils/theme_extensions.dart';

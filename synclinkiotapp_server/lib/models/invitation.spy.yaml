@@ -1,0 +1,17 @@
+# lib/src/models/invitation.yaml
+# Invitation (邀請表)：A 人員（邀請者）可以生成一個憑證，交給 B 人員（受邀者）來兌換權限。
+class: Invitation
+table: invitation
+fields:
+  token: String                # 唯一邀請碼或 Token
+  issuer: module:serverpod_auth_core:AuthUser?, relation(onDelete=Cascade)
+  group: Group?, relation # 若是分享案場
+  role: String, default='member'
+  expiresAt: DateTime          # 有效期限（例如 10 分鐘後過期）
+  isUsed: bool, default=false
+  # 狀態碼(Log)
+  codeStatus: int?, persist=false, default=999
+  # 狀態描述(Log)
+  codeDesc: String?, persist=false, default=""
+
+

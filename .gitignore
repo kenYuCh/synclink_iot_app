@@ -1,0 +1,13 @@
+
+docs/
+# -------------------------------------------------------------------
+# 敏感資訊 (絕對不可上傳)
+# -------------------------------------------------------------------
+.env
+*.env
+!*.env.example
+synclinkiotapp_server/.env
+synclinkiotapp_flutter/.env
+synclinkiotapp_server/config/google_client_secret.json
+synclinkiotapp_server/config/passwords.yaml
+synclinkiotapp_server/config/firebase_service_account_key.json

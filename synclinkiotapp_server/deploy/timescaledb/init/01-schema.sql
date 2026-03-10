@@ -1,0 +1,2 @@
+-- TimescaleDB 記憶：感測時序表由後端 migration 建立
+-- 擴展已內建於 image，此檔為預留

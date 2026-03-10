@@ -1,0 +1,7 @@
+# 設備激活成功後回傳給 ESP32 的永久連線憑證
+class: DeviceActivationResponse
+fields:
+  deviceSecret: String
+  mqttHost: String
+  mqttPort: int
+  clientId: String

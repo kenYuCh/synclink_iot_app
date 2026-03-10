@@ -1,0 +1,4 @@
+class: ThresholdOperatorOption
+fields:
+  op: ThresholdOperator
+  label: String

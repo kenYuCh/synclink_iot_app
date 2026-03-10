@@ -1,0 +1,5 @@
+enum: RelayAction
+values:
+  - ON
+  - OFF
+  - Toggle

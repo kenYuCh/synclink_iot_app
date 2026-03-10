@@ -1,0 +1,9 @@
+class: RuleScheduleModel
+table: rule_schedule_model
+fields:
+  rule: AutomationRule?, relation(name=rule_schedule_name)
+  relayOptions: List<SensorTriggerOption>?
+  weekendOptions: List<ScheduleTimer>
+
+
+

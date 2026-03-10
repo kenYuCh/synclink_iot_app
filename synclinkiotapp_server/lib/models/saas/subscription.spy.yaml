@@ -1,0 +1,21 @@
+# models/subscription.yaml
+# 使用者訂閱方案，管理使用者當前的點數使用狀況與費用概覽
+class: Subscription
+table: subscription
+fields:
+  plan: SubscriptionPlan?, relation
+  authUser: module:serverpod_auth_core:AuthUser?, relation(onDelete=Cascade)
+  startDate: DateTime
+  endDate: DateTime
+  status: String # active, expired, suspended
+  # 目前使用者「額外加購」或「超額使用」的點數
+  # 系統會定期掃描 ActiveServicePoint 總數，扣除 basePointLimit 後更新此欄位
+  extraPointCount: int, default=0
+
+
+
+
+
+
+
+

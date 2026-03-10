@@ -1,0 +1,7 @@
+# MQTT 訊息表頭（Target Control / Telemetry 共用）
+# 對應 products.json headers
+class: MqttMessageHeaders
+fields:
+  sn: String        # 設備序列號
+  ts: int, default=-1           # Unix 時間戳
+  target: String, default=""    # 目標參數，如 relay、感測器名稱；Telemetry 可為空字串

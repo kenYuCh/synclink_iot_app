@@ -1,0 +1,27 @@
+class: DeviceTelemetry
+table: device_telemetry
+fields:
+  deviceId: int?, relation(parent=device, onDelete=setNull)
+  featureName: String # 對應 DeviceFeatureName 的 name (如: temp)
+  value: String, default=""       # 建議存 String，由 App 端根據 DeviceFeatureName.type 轉換
+  createdAt: DateTime, default=now
+
+# 優化 getTelemetryRange 等範圍查詢：(deviceId, featureName, createdAt)
+indexes:
+  device_telemetry_range_idx:
+    fields: deviceId, featureName, createdAt
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

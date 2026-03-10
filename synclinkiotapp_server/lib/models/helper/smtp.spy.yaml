@@ -1,0 +1,8 @@
+class: SMTP
+fields:
+  enable: bool
+  host: String
+  port: int     # 注意：JSON 裡的 "587" 必須改成 587 (不加引號)
+  username: String?
+  password: String?
+  from: String?

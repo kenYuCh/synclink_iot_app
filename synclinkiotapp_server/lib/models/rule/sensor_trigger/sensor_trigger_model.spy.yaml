@@ -1,0 +1,19 @@
+class: RuleSensorTriggerModel
+table: rule_sensor_trigger_model
+fields:
+  rule: AutomationRule?, relation(name=rule_sensor_trigger_name)
+  sensorOptions: SensorTriggerOption
+  # 大於,小於,大於等於,小於等於,介於,不在範圍內
+  aboveOp: ThresholdOperatorOption
+  aboveThreshold: double?
+  aboveThresholdMin: double?
+  aboveThresholdMax: double?
+  aboveRelayOptions: List<SensorTriggerOption>?
+  # 大於,小於,大於等於,小於等於,介於,不在範圍內
+  underOp : ThresholdOperatorOption
+  underThreshold: double?
+  underThresholdMin: double?
+  underThresholdMax: double?
+  underRelayOptions: List<SensorTriggerOption>?
+
+

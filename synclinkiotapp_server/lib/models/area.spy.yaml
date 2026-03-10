@@ -1,0 +1,34 @@
+# lib/src/models/area.yaml
+# Area (空間節點：溫室/分區/位置)
+# 案場 (Group) -> 溫室 (Area) -> 位置 (Sub-Area)。
+class: Area
+table: area
+fields:
+  name: String                 # 溫室 A, 溫室 B, 或是「第三排架子」
+  group: Group?, relation(name=group_areas, onDelete=Cascade) # 所屬案場
+  parentId: int?, relation(parent=area, onDelete=Cascade) # 💡 指向父層 Area (達成無限層級) - f
+  createdAt: DateTime, default=now
+  codeStatus: int?, persist=false, default=999
+  codeDesc: String?, persist=false, default=""
+
+
+# indexes:
+#   area_name_unique_idx:
+#     fields: name
+#     unique: true
+
+
+# 必須先建立 Group
+
+
+# 如果group使用 int?, relation(parent=group, onDelete=cascade), 則在group刪除時，也會刪除這筆資料。setNull 則不會刪除
+# id,name,parentId (areaId),備註
+# 1,第一溫室,NULL,它是頂層（根節點）
+# 2,A 區,1,它的父層是「第一溫室」
+# 3,第一排架子,2,它的父層是「A 區」
+
+# 資料 2 的 parentId 欄位裡存的是 1。
+# 當程式看到 parentId=1 時，它會去同一個 area 表裡找 id=1 的那筆資料，從而知道「A 區」屬於「第一溫室」。
+
+# 如果不這樣設計，你可能需要建立很多張表（如 Area, SubArea, SubSubArea），但這樣做會導致：層級受限, 查詢困難
+

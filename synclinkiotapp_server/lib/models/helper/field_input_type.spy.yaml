@@ -1,0 +1,15 @@
+enum: FieldInputType
+values:
+  - text
+  - int
+  - double
+  - date
+  - datetime
+  - time
+  - select
+  - multiSelect
+  - radio
+  - password
+ 
+
+

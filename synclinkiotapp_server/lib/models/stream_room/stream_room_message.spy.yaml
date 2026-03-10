@@ -1,0 +1,13 @@
+# 房間訊息：持久化 + 廣播（支援圖片）
+class: StreamRoomMessage
+table: stream_room_message
+fields:
+  room: StreamRoom?, relation(onDelete=Cascade)
+  sender: module:serverpod_auth_core:AuthUser?, relation(onDelete=setNull)
+  content: String
+  file: StoredFile?, relation(onDelete=setNull)  # 附檔（圖片）
+  createdAt: DateTime, default=now
+
+indexes:
+  stream_room_message_room_created_idx:
+    fields: roomId, createdAt

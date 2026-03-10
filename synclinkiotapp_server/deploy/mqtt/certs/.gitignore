@@ -1,0 +1,15 @@
+# 憑證與私鑰由 scripts 產生，勿提交私鑰
+*.key
+*.crt
+*.csr
+*.srl
+# 客戶端憑證（scripts/gen-mqtt-client-cert.sh）
+clients/
+# CRL 與 CA 資料庫（scripts/revoke-mqtt-client-cert.sh、init-mqtt-crl.sh）
+index.txt
+index.txt.attr
+index.txt.old
+serial
+serial.old
+crl.pem
+newcerts/

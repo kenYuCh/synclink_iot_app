@@ -1,0 +1,7 @@
+class: ThemeModel
+fields:
+  isDarkMode: bool
+  fontSize: int
+  fontFamily: String
+  createdAt: DateTime?, default=now
+  updatedAt: DateTime?, default=now

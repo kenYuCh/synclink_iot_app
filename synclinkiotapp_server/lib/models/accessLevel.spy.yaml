@@ -1,0 +1,9 @@
+# lib/src/models/enums.yaml
+enum: AccessLevel
+values:
+  - admin    # 案場/群組管理員（可踢人、修改設備名稱、控制）
+  - editor   # 普通成員（可控制、排程）
+  - viewer   # 僅限觀看（不可操作開關）
+
+
+

@@ -1,0 +1,13 @@
+class: ScheduleTimer
+fields:
+  weekend: WeekendOperatorOption? # 週
+  startTime: String? # 開始時間
+  stopTime: String? # 停止時間
+  duration: int? # 持續時間
+  interval: int? # 間隔時間
+  mode: int? # 模式
+  frequency: int? # 頻率
+  enabled: bool # 是否啟用
+
+
+

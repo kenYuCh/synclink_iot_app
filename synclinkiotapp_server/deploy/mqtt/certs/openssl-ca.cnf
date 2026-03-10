@@ -1,0 +1,16 @@
+# 供 openssl ca -revoke / -gencrl 使用（CRL 憑證撤銷）
+# 使用方式：在 deploy/mqtt/certs 目錄下執行
+#   openssl ca -config openssl-ca.cnf -revoke clients/<name>/client.crt
+#   openssl ca -config openssl-ca.cnf -gencrl -out crl.pem
+
+[ ca ]
+default_ca = CA
+
+[ CA ]
+dir              = .
+certificate      = $dir/ca.crt
+private_key      = $dir/ca.key
+database         = $dir/index.txt
+serial           = $dir/serial
+new_certs_dir    = $dir/newcerts
+default_crl_days = 30

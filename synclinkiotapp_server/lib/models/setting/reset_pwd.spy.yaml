@@ -1,0 +1,7 @@
+class: RestPasswordModel
+fields:
+  oldPassword: String
+  newPassword: String
+  confirmPassword: String
+  createdAt: DateTime?, default=now
+  updatedAt: DateTime?, default=now

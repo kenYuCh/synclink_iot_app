@@ -1,0 +1,29 @@
+class: AutomationRule
+table: automation_rule
+fields:
+  displayName: String
+  enabled: bool
+  tag: RuleType
+  authUser: module:serverpod_auth_core:AuthUser?, relation(onDelete=Cascade)
+  sensorTriggerId: int?
+  sensorTrigger: RuleSensorTriggerModel?, relation(name=rule_sensor_trigger_name, field=sensorTriggerId)
+  manualTaskId: int?
+  manualTask: RuleManualTaskModel?, relation(name=rule_manual_task_name, field=manualTaskId)
+  timerId: int?
+  timer: RuleTimerModel?, relation(name=rule_timer_name, field=timerId)
+  scheduleId: int?
+  schedule: RuleScheduleModel?, relation(name=rule_schedule_name, field=scheduleId)
+  
+indexes:
+  automation_task_unique_idx:
+    fields: manualTaskId
+    unique: true
+  automation_sensor_trigger_id_unique_idx:
+    fields: sensorTriggerId
+    unique: true
+  automation_timer_id_unique_idx:
+    fields: timerId
+    unique: true
+  automation_schedule_id_unique_idx:
+    fields: scheduleId
+    unique: true

@@ -1,0 +1,10 @@
+enum: DeviceFeatureType
+values:
+  - sense
+  - actuator
+  - actuator_adjust
+  - params
+  - controller
+  - hub
+  - gateway
+

@@ -1,0 +1,6 @@
+# models/cache_value.yaml
+class: CacheValue
+fields:
+  boolValue: bool?
+  stringValue: String?
+  intValue: int?

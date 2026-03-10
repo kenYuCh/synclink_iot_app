@@ -1,0 +1,16 @@
+# models/active_service_point.yaml
+class: ActiveServicePoint
+table: active_service_point
+fields:
+  device: Device?, relation
+  # 直接記錄名稱，保持與 DeviceFeatureName 的解耦
+  feature: DeviceFeatureName?, relation
+  # 計費狀態
+  isPaid: bool, default=true
+  monthlyPrice: double, default=5.0
+  # 數據快照 (選配：方便 App 顯示最新數值，不用去查巨大的 Log 表)
+  lastValue: String?
+  updatedAt: DateTime, default=now
+
+
+

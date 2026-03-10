@@ -1,0 +1,16 @@
+enum: StatusType
+values:
+  - active
+  - inactive
+  - pending
+  - error
+  - warning
+  - info
+  - success
+  - failed
+  - cancelled
+  - expired
+  - suspended
+  - deleted
+
+

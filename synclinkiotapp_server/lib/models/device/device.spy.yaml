@@ -1,0 +1,28 @@
+class: Device
+table: device
+fields:
+  displayName: String?         # 使用者自訂名稱
+  sn: String                   # ESP32 MAC 地址
+  chipId: String?              # ESP32 Efuse ID
+  status: String, default='pending'
+  # 關聯 
+  authUser: module:serverpod_auth_core:AuthUser?, relation(onDelete=Cascade)
+  parentDeviceId: int?, relation(parent=device, onDelete=setNull) # 指向自己，Gateway(WiFi+BLE) -> Device(BLE)
+  groupId: int?, relation(parent=group, onDelete=setNull)   # 所屬空間(群組)
+  areaId: int?, relation(parent=area, onDelete=setNull)
+  productId: int?, relation(parent=product, onDelete=setNull) 
+  # 設備參數
+  features: List<DeviceFeatureName?>
+  # 設備狀態，幾分鐘前更新
+  lastSeenAt: DateTime?
+  createdAt: DateTime, default=now
+  updatedAt: DateTime, default=now
+
+indexes:
+  device_sn_unique_idx:
+    fields: sn # 不可重複
+    unique: true
+  device_chip_id_unique_idx:
+    fields: chipId #  不可重複
+    unique: true
+

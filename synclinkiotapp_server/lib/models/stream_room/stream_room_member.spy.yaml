@@ -1,0 +1,13 @@
+# 房間成員：active=在房內, left=已退出, kicked=被踢除
+class: StreamRoomMember
+table: stream_room_member
+fields:
+  room: StreamRoom?, relation(onDelete=Cascade)
+  member: module:serverpod_auth_core:AuthUser?, relation(onDelete=Cascade)
+  status: String, default='active'  # active | left | kicked
+  joinedAt: DateTime, default=now
+
+indexes:
+  stream_room_member_unique_idx:
+    fields: roomId, memberId
+    unique: true

@@ -1,0 +1,8 @@
+enum: RuleType
+values:
+  - sensorTrigger
+  - timer
+  - schedule
+  - manualTask
+
+

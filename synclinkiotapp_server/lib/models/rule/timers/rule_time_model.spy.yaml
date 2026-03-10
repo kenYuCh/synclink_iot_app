@@ -1,0 +1,13 @@
+class: RuleTimerModel
+table: rule_timer_model
+fields:
+  rule: AutomationRule?, relation(name=rule_timer_name)
+  relayOptions: List<SensorTriggerOption>?
+  startTime: String?
+  stopTime: String?
+  duration: int?
+  interval: int?
+  frequency: int?
+
+
+

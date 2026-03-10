@@ -1,0 +1,7 @@
+class: SensorTriggerOption
+fields:
+  serial: String
+  displayName: String
+  featureLabel: String
+  featureName: String
+  featureType: DeviceFeatureType

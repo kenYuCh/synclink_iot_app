@@ -1,0 +1,5 @@
+class: WeekendOperatorOption
+fields:
+  op: Weekend
+  label: String
+

@@ -1,0 +1,21 @@
+# models/subscription_plan.yaml
+# 訂閱方案，定義使用者可以使用的點數數量與價格
+class: SubscriptionPlan
+table: subscription_plan
+fields:
+  name: String
+  maxMembers: int
+  # 方案內含的基礎測量點數量 (例如 10 個點)
+  basePointLimit: int
+  # 超過基礎點數後，每個點的單價 (例如 1 點 5 元)
+  extraPointPrice: double
+  # 儲存功能清單，例如 {"a_rules": true}
+  features: String? 
+
+indexes:
+  subscription_plan_name_idx:
+    fields: name
+    unique: true
+
+
+

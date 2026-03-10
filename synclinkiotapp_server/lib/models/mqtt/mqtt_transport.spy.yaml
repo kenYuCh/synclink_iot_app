@@ -1,0 +1,10 @@
+class: MqttTransport
+table: mqtt_transport
+fields:
+  topic: String
+  cmd: String, default=""
+  headers: MqttMessageHeaders
+  payload: String
+
+
+

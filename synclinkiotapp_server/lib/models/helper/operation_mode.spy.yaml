@@ -1,0 +1,23 @@
+# enum: PageMode
+# 描述：UI 頁面狀態與導向意圖
+enum: OperationMode
+values:
+  - uiCreate
+  - uiEdit
+  - uiDetail
+  - uiList
+  - uiSearch
+  - dbInsert
+  - dbUpdate
+  - dbDelete
+  - dbFetch
+  - dbQuery
+  - dbExport
+  - dbImport
+  - sysNotifyEmail
+  - sysNotifyPush
+  - sysNotifySms
+  - sysLogInfo
+  - sysLogWarning
+  - sysLogError
+  - sysAudit

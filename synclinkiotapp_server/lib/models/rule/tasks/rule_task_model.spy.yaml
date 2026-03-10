@@ -1,0 +1,10 @@
+class: RuleManualTaskModel
+table: rule_manual_task_model
+fields:
+  rule: AutomationRule?, relation(name=rule_manual_task_name)
+  relayOptions: List<SensorTriggerOption>?
+  # 大於,小於,大於等於,小於等於,介於,不在範圍內
+  duration: int?
+  ramps: int?
+
+

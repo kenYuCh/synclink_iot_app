@@ -1,0 +1,8 @@
+class: FeatureValue
+fields:
+  name: String, default=""
+  value: String, default=""
+indexes:
+  feature_value_name_idx:
+    fields: name
+    unique: true

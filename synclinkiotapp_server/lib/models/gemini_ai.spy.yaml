@@ -1,0 +1,17 @@
+### Our AI generated 
+class: GeminiAiModel
+table: gemini_ai_models
+fields:
+  ### The author of the recipe
+  author: String
+  authUser: module:serverpod_auth_core:AuthUser?, relation(onDelete=Cascade)
+  ### The recipe text (answer)
+  text: String
+  ### The date the recipe was created
+  date: DateTime
+  ### The ingredients the user has passed in (ask)
+  ingredients: String
+
+  
+
+
